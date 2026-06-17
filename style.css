@@ -1,0 +1,1276 @@
+/* ═══════════════════════════════════════════════════════════════
+   نووری دڵ — NÛRA DILÊ  |  style.css
+   Light of Hearts — Kurdish Islamic Spiritual Website
+═══════════════════════════════════════════════════════════════ */
+
+/* ── Google Fonts ─────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;500;600;700&display=swap');
+
+/* ── CSS Variables ────────────────────────────────────────────── */
+:root {
+    /* Light Mode Palette */
+    --bg: #f5f0e8;
+    --bg2: #ece5d5;
+    --bg3: #fff9ef;
+    --text: #2c1a0e;
+    --text2: #5c4030;
+    --text3: #8a6a50;
+    --gold: #c8922a;
+    --gold2: #e8b84b;
+    --gold3: #f5d680;
+    --emerald: #2a7a4a;
+    --emerald2: #3da067;
+    --teal: #1a6a6a;
+    --rose: #8a2a2a;
+    --card-bg: #fffdf7;
+    --card-border: #d4b896;
+    --card-shadow: rgba(100, 60, 10, 0.12);
+    --header-bg: rgba(245, 240, 232, 0.92);
+    --menu-bg: #fff9ef;
+    --overlay: rgba(44, 26, 14, 0.45);
+    --input-bg: #fff;
+    --input-border: #c8a878;
+    --hero-overlay: linear-gradient(160deg, rgba(200, 146, 42, 0.08) 0%, rgba(42, 122, 74, 0.06) 100%);
+
+    /* Typography */
+    --font-arabic: 'Scheherazade New', 'Amiri', serif;
+    --font-ui: 'Amiri', serif;
+
+    /* Spacing & Shape */
+    --r: 14px;
+    --r2: 22px;
+    --sh: 0 4px 24px var(--card-shadow);
+    --sh2: 0 8px 48px rgba(100, 60, 10, 0.18);
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark Mode */
+body.dark-mode {
+    --bg: #0d0d18;
+    --bg2: #131325;
+    --bg3: #0a0a14;
+    --text: #e8dfc8;
+    --text2: #b8a888;
+    --text3: #7a6a50;
+    --gold: #e8b84b;
+    --gold2: #f5d680;
+    --gold3: #c8922a;
+    --emerald: #3da067;
+    --emerald2: #5ac082;
+    --teal: #3a9a9a;
+    --rose: #c04848;
+    --card-bg: #161626;
+    --card-border: #2a2840;
+    --card-shadow: rgba(0, 0, 0, 0.4);
+    --header-bg: rgba(13, 13, 24, 0.93);
+    --menu-bg: #12121e;
+    --overlay: rgba(0, 0, 12, 0.65);
+    --input-bg: #1a1a2e;
+    --input-border: #3a3860;
+    --hero-overlay: linear-gradient(160deg, rgba(232, 184, 75, 0.05) 0%, rgba(61, 160, 103, 0.04) 100%);
+}
+
+/* Soothing / calm mode */
+body.soothe-mode {
+    --bg: #eaf4f0;
+    --bg2: #d8ede8;
+    --bg3: #f2faf8;
+    --text: #1a3a30;
+    --gold: #2a8a6a;
+    --gold2: #3aaa88;
+    --emerald: #1a6a50;
+}
+
+/* ── Reset & Base ─────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-ui);
+    background: var(--bg);
+    color: var(--text);
+    direction: rtl;
+    min-height: 100vh;
+    transition: background var(--transition), color var(--transition);
+    overflow-x: hidden;
+}
+
+/* ── Rain Canvas ──────────────────────────────────────────────── */
+#rainCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+#rainCanvas.active {
+    opacity: 1;
+}
+
+/* ── Header ───────────────────────────────────────────────────── */
+#mainHeader {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--header-bg);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--card-border);
+    box-shadow: var(--sh);
+    transition: background var(--transition);
+}
+
+.header-glow {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 500px;
+    height: 120px;
+    background: radial-gradient(ellipse, rgba(200, 146, 42, 0.18) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* Logo */
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.logo-icon {
+    font-size: 2rem;
+    color: var(--gold);
+    filter: drop-shadow(0 0 8px var(--gold2));
+    animation: moonPulse 4s ease-in-out infinite;
+}
+
+@keyframes moonPulse {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 0 8px var(--gold2));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 20px var(--gold));
+    }
+}
+
+.logo-text h1 {
+    font-family: var(--font-arabic);
+    font-size: 1.5rem;
+    color: var(--gold);
+    line-height: 1.2;
+}
+
+.logo-text p {
+    font-size: 0.7rem;
+    color: var(--text3);
+    letter-spacing: 0.04em;
+}
+
+/* Search Bar */
+.search-bar {
+    flex: 1;
+    min-width: 200px;
+    position: relative;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 10px 16px;
+    padding-left: 44px;
+    border: 1.5px solid var(--input-border);
+    border-radius: 50px;
+    background: var(--input-bg);
+    color: var(--text);
+    font-family: var(--font-arabic);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border var(--transition), box-shadow var(--transition);
+    direction: rtl;
+}
+
+.search-bar input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(200, 146, 42, 0.15);
+}
+
+.search-bar button {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.search-results {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--r);
+    box-shadow: var(--sh2);
+    z-index: 200;
+    max-height: 280px;
+    overflow-y: auto;
+    padding: 8px 0;
+}
+
+.search-result-item {
+    padding: 12px 18px;
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--bg2);
+    transition: background var(--transition);
+}
+
+.search-result-item:hover {
+    background: var(--bg2);
+}
+
+.search-result-item .sri-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.search-result-item .sri-text {
+    font-size: 0.9rem;
+}
+
+.search-result-item .sri-text strong {
+    color: var(--gold);
+    display: block;
+    font-size: 1rem;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.ctrl-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1.5px solid var(--card-border);
+    background: var(--card-bg);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ctrl-btn:hover,
+.ctrl-btn.active {
+    background: var(--gold);
+    border-color: var(--gold2);
+    transform: scale(1.08);
+    box-shadow: 0 0 12px rgba(200, 146, 42, 0.35);
+}
+
+.volume-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 20px;
+    border-top: 1px solid var(--bg2);
+}
+
+.volume-row input[type=range] {
+    flex: 1;
+    accent-color: var(--gold);
+}
+
+/* ── Side Menu ────────────────────────────────────────────────── */
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 280px;
+    height: 100vh;
+    background: var(--menu-bg);
+    border-left: 1px solid var(--card-border);
+    z-index: 500;
+    padding: 24px 0;
+    transform: translateX(0);
+    transition: transform var(--transition);
+    display: flex;
+    flex-direction: column;
+    box-shadow: -8px 0 40px rgba(0, 0, 0, 0.2);
+}
+
+.side-menu.hidden {
+    transform: translateX(100%);
+}
+
+.close-menu {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: var(--text3);
+}
+
+.side-menu ul {
+    list-style: none;
+    margin-top: 48px;
+    padding: 0 16px;
+    flex: 1;
+}
+
+.side-menu ul li {
+    padding: 14px 16px;
+    border-radius: var(--r);
+    cursor: pointer;
+    font-family: var(--font-arabic);
+    font-size: 1.05rem;
+    color: var(--text);
+    transition: all var(--transition);
+    margin-bottom: 4px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.side-menu ul li:hover {
+    background: var(--bg2);
+    color: var(--gold);
+    padding-right: 24px;
+}
+
+.menu-footer {
+    text-align: center;
+    padding: 16px;
+    font-family: var(--font-arabic);
+    font-size: 1.1rem;
+    color: var(--gold);
+    border-top: 1px solid var(--card-border);
+    letter-spacing: 0.05em;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--overlay);
+    z-index: 400;
+    backdrop-filter: blur(3px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ── Hero ─────────────────────────────────────────────────────── */
+.hero {
+    position: relative;
+    z-index: 1;
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px 60px;
+    background: var(--hero-overlay);
+    overflow: hidden;
+}
+
+/* Decorative geometric background */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(200, 146, 42, 0.12) 0%, transparent 70%),
+        radial-gradient(circle 300px at 10% 80%, rgba(42, 122, 74, 0.07) 0%, transparent 70%),
+        radial-gradient(circle 200px at 90% 30%, rgba(26, 106, 106, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Islamic star pattern SVG overlay */
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M40 5 L44 30 L68 20 L50 38 L72 50 L48 46 L50 72 L40 52 L30 72 L32 46 L8 50 L30 38 L12 20 L36 30 Z' fill='none' stroke='rgba(200,146,42,0.06)' stroke-width='1'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.hero-bismillah {
+    font-family: var(--font-arabic);
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    color: var(--gold2);
+    margin-bottom: 20px;
+    letter-spacing: 0.05em;
+    animation: fadeDown 0.8s ease both;
+}
+
+.hero-ayah {
+    font-family: var(--font-arabic);
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    color: var(--text);
+    line-height: 1.8;
+    max-width: 800px;
+    margin-bottom: 16px;
+    animation: fadeDown 1s ease 0.2s both;
+}
+
+.hero-kurdish {
+    font-family: var(--font-arabic);
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: var(--emerald);
+    margin-bottom: 8px;
+    animation: fadeDown 1s ease 0.4s both;
+}
+
+.hero-ref {
+    font-size: 0.85rem;
+    color: var(--text3);
+    margin-bottom: 36px;
+    animation: fadeDown 1s ease 0.5s both;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeDown 1s ease 0.7s both;
+}
+
+.hero-btn {
+    padding: 14px 28px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-arabic);
+    font-size: 1rem;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(200, 146, 42, 0.35);
+    transition: all var(--transition);
+}
+
+.hero-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(200, 146, 42, 0.45);
+}
+
+.hero-btn.secondary {
+    background: transparent;
+    color: var(--emerald);
+    border: 2px solid var(--emerald);
+    box-shadow: none;
+}
+
+.hero-btn.secondary:hover {
+    background: var(--emerald);
+    color: #fff;
+}
+
+/* Floating stars */
+.floating-stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--gold2);
+    opacity: 0;
+    animation: twinkle var(--dur, 4s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    50% {
+        opacity: 0.7;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── Cards Grid ───────────────────────────────────────────────── */
+.cards-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 50px 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--r2);
+    padding: 32px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition);
+    box-shadow: var(--sh);
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--emerald));
+    opacity: 0;
+    transition: opacity var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--sh2);
+    border-color: var(--gold2);
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card-icon {
+    font-size: 2.8rem;
+    margin-bottom: 14px;
+    display: block;
+    filter: drop-shadow(0 2px 6px rgba(200, 146, 42, 0.25));
+}
+
+.card h3 {
+    font-family: var(--font-arabic);
+    font-size: 1.2rem;
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+.card p {
+    font-size: 0.9rem;
+    color: var(--text3);
+    line-height: 1.6;
+}
+
+/* ── Main Content Sections ────────────────────────────────────── */
+.main-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px 20px 60px;
+    position: relative;
+    z-index: 1;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 50px;
+    color: var(--text2);
+    font-family: var(--font-arabic);
+    cursor: pointer;
+    margin-bottom: 24px;
+    transition: all var(--transition);
+}
+
+.back-btn:hover {
+    background: var(--gold);
+    color: #fff;
+    border-color: var(--gold);
+}
+
+/* Section Title */
+.section-title {
+    font-family: var(--font-arabic);
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.section-sub {
+    text-align: center;
+    color: var(--text3);
+    margin-bottom: 32px;
+    font-size: 0.95rem;
+}
+
+.section-divider {
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 12px auto 28px;
+}
+
+/* Quran Surah Card */
+.surah-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.surah-item {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--r);
+    padding: 18px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.surah-item:hover {
+    border-color: var(--gold);
+    background: var(--bg2);
+}
+
+.surah-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+.surah-info {
+    flex: 1;
+    padding: 0 14px;
+}
+
+.surah-info h4 {
+    font-family: var(--font-arabic);
+    font-size: 1.1rem;
+    color: var(--text);
+}
+
+.surah-info span {
+    font-size: 0.8rem;
+    color: var(--text3);
+}
+
+.surah-arabic {
+    font-family: var(--font-arabic);
+    font-size: 1.2rem;
+    color: var(--gold);
+}
+
+/* Ayah display */
+.ayah-display {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--r2);
+    padding: 32px 28px;
+    margin-bottom: 16px;
+    position: relative;
+}
+
+.ayah-arabic {
+    font-family: var(--font-arabic);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    line-height: 2.2;
+    color: var(--text);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.ayah-kurdish {
+    font-family: var(--font-arabic);
+    font-size: 1rem;
+    color: var(--emerald);
+    line-height: 1.8;
+    border-right: 3px solid var(--emerald);
+    padding-right: 14px;
+    margin-bottom: 12px;
+}
+
+.ayah-tafseer {
+    font-size: 0.9rem;
+    color: var(--text3);
+    line-height: 1.8;
+    border-right: 3px solid var(--gold3);
+    padding-right: 14px;
+}
+
+.ayah-num-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: var(--gold);
+    color: #fff;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Names of Allah Grid */
+.names-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.name-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--r);
+    padding: 20px 12px;
+    text-align: center;
+    transition: all var(--transition);
+}
+
+.name-card:hover {
+    border-color: var(--gold);
+    transform: scale(1.03);
+}
+
+.name-arabic {
+    font-family: var(--font-arabic);
+    font-size: 1.4rem;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 6px;
+}
+
+.name-kurdish {
+    font-size: 0.85rem;
+    color: var(--text3);
+}
+
+.name-num {
+    font-size: 0.7rem;
+    color: var(--text3);
+    margin-top: 4px;
+    opacity: 0.6;
+}
+
+/* Dua / Zikr cards */
+.dua-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.dua-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--r2);
+    padding: 24px 22px;
+    transition: all var(--transition);
+}
+
+.dua-card:hover {
+    border-color: var(--gold2);
+    box-shadow: var(--sh);
+}
+
+.dua-title {
+    font-family: var(--font-arabic);
+    font-size: 1rem;
+    color: var(--gold);
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--bg2);
+}
+
+.dua-arabic {
+    font-family: var(--font-arabic);
+    font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+    line-height: 2.1;
+    color: var(--text);
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+.dua-kurdish {
+    font-family: var(--font-arabic);
+    font-size: 0.95rem;
+    color: var(--emerald);
+    line-height: 1.9;
+}
+
+.dua-source {
+    font-size: 0.78rem;
+    color: var(--text3);
+    text-align: left;
+    margin-top: 10px;
+}
+
+/* Story cards */
+.story-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--r2);
+    padding: 28px 24px;
+    margin-bottom: 20px;
+}
+
+.story-title {
+    font-family: var(--font-arabic);
+    font-size: 1.4rem;
+    color: var(--gold);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.story-body {
+    font-family: var(--font-arabic);
+    font-size: 1rem;
+    line-height: 2;
+    color: var(--text2);
+}
+
+/* Reciter cards */
+.reciter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.reciter-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--r2);
+    padding: 24px 20px;
+    text-align: center;
+    transition: all var(--transition);
+}
+
+.reciter-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+    box-shadow: var(--sh2);
+}
+
+.reciter-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.reciter-name {
+    font-family: var(--font-arabic);
+    font-size: 1.1rem;
+    color: var(--gold);
+    margin-bottom: 6px;
+}
+
+.reciter-info {
+    font-size: 0.82rem;
+    color: var(--text3);
+    line-height: 1.6;
+}
+
+.reciter-links {
+    margin-top: 14px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.rl-btn {
+    padding: 7px 14px;
+    border-radius: 50px;
+    background: var(--bg2);
+    border: 1px solid var(--card-border);
+    color: var(--text2);
+    font-size: 0.82rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all var(--transition);
+}
+
+.rl-btn:hover {
+    background: var(--gold);
+    color: #fff;
+    border-color: var(--gold);
+}
+
+/* ── Prayer Times ─────────────────────────────────────────────── */
+.prayer-times {
+    max-width: 700px;
+    margin: 0 auto 50px;
+    padding: 32px 20px;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.prayer-times h2 {
+    font-family: var(--font-arabic);
+    font-size: 1.6rem;
+    color: var(--gold);
+    margin-bottom: 24px;
+}
+
+.pt-grid {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.pt-item {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--r);
+    padding: 16px 20px;
+    min-width: 100px;
+    text-align: center;
+    transition: all var(--transition);
+}
+
+.pt-item.active-prayer {
+    border-color: var(--gold);
+    background: var(--gold);
+}
+
+.pt-item.active-prayer .pt-name,
+.pt-item.active-prayer .pt-time {
+    color: #fff;
+}
+
+.pt-name {
+    display: block;
+    font-family: var(--font-arabic);
+    font-size: 0.9rem;
+    color: var(--text3);
+    margin-bottom: 6px;
+}
+
+.pt-time {
+    display: block;
+    font-family: var(--font-arabic);
+    font-size: 1.3rem;
+    color: var(--text);
+    font-weight: 700;
+}
+
+.pt-note {
+    font-size: 0.8rem;
+    color: var(--text3);
+    margin-top: 16px;
+}
+
+/* ── Tasbeeh ──────────────────────────────────────────────────── */
+.tasbeeh-section {
+    max-width: 500px;
+    margin: 0 auto 60px;
+    padding: 32px 20px;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--r2);
+    box-shadow: var(--sh);
+}
+
+.tasbeeh-section h2 {
+    font-family: var(--font-arabic);
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.tasbeeh-display {
+    margin-bottom: 20px;
+}
+
+.tasbeeh-count {
+    font-size: 5rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    font-feature-settings: 'tnum';
+    transition: transform 0.15s ease;
+}
+
+.tasbeeh-count.bump {
+    transform: scale(1.15);
+}
+
+.tasbeeh-text {
+    font-family: var(--font-arabic);
+    font-size: 1.5rem;
+    color: var(--text2);
+    margin-top: 8px;
+}
+
+.tasbeeh-btns {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.tasbtn {
+    padding: 12px 24px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: #fff;
+    border: none;
+    font-family: var(--font-arabic);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.tasbtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(200, 146, 42, 0.35);
+}
+
+.tasbtn.secondary {
+    background: var(--bg2);
+    color: var(--text);
+    border: 1px solid var(--card-border);
+}
+
+#tasbeehSelect {
+    padding: 10px 14px;
+    border-radius: 50px;
+    background: var(--input-bg);
+    border: 1.5px solid var(--input-border);
+    color: var(--text);
+    font-family: var(--font-arabic);
+    font-size: 0.9rem;
+    direction: rtl;
+}
+
+.tasbeeh-ring {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto;
+}
+
+.tasbeeh-ring svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.ring-bg {
+    fill: none;
+    stroke: var(--bg2);
+    stroke-width: 8;
+}
+
+.ring-fill {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke-dasharray 0.3s ease;
+}
+
+#ringGoal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 0.85rem;
+    color: var(--text3);
+}
+
+/* ── Footer ───────────────────────────────────────────────────── */
+footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--card-border);
+    padding: 40px 20px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.footer-ayah {
+    font-family: var(--font-arabic);
+    font-size: 1.3rem;
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+.footer-kurd {
+    font-family: var(--font-arabic);
+    font-size: 0.95rem;
+    color: var(--emerald);
+    margin-bottom: 12px;
+}
+
+.footer-copy {
+    font-size: 0.78rem;
+    color: var(--text3);
+}
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 640px) {
+    .header-inner {
+        gap: 10px;
+    }
+
+    .logo-text p {
+        display: none;
+    }
+
+    .search-bar {
+        min-width: 140px;
+    }
+
+    .ctrl-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 0.95rem;
+    }
+
+    .cards-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        padding: 30px 14px;
+    }
+
+    .card {
+        padding: 20px 14px;
+    }
+
+    .hero {
+        padding: 50px 16px 40px;
+    }
+
+    .side-menu {
+        width: 260px;
+    }
+
+    .tasbeeh-count {
+        font-size: 3.5rem;
+    }
+
+    .pt-item {
+        min-width: 80px;
+        padding: 12px 14px;
+    }
+}
+
+/* ── Animations ───────────────────────────────────────────────── */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section-animate {
+    animation: slideIn 0.5s ease both;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg2);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gold3);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold);
+}
+
+/* ── Selection ────────────────────────────────────────────────── */
+::selection {
+    background: rgba(200, 146, 42, 0.25);
+    color: var(--text);
+}

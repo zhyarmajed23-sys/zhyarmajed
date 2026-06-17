@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+
+<head>
+    <!-- index.html ناو <head> زیادبکە -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#c8922a">
+    <link rel="manifest" href="manifest.json">
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>نووری دڵ — Nûra Dilê</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="light-mode" id="body">
+
+    <!-- ════════════════ RAIN CANVAS ════════════════ -->
+    <canvas id="rainCanvas"></canvas>
+
+    <!-- ════════════════ HEADER ════════════════ -->
+    <header id="mainHeader">
+        <div class="header-glow"></div>
+        <div class="header-inner">
+            <div class="logo-area">
+                <span class="logo-icon">☽</span>
+                <div class="logo-text">
+                    <h1>نووری دڵ</h1>
+                    <p>Nûra Dilê — رووناکی باوەڕ</p>
+                </div>
+            </div>
+
+            <!-- Search -->
+            <div class="search-bar" id="searchBar">
+                <input type="text" id="searchInput" placeholder="گەڕان بکە... بیست، دوعا، قورئان" />
+                <button onclick="doSearch()" aria-label="گەڕان">🔍</button>
+                <div id="searchResults" class="search-results hidden"></div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <button class="ctrl-btn" id="rainBtn" onclick="toggleRain()" title="دەنگی بارانەوە">🌧</button>
+                <button class="ctrl-btn" id="soothBtn" onclick="toggleSoothe()" title="دەنگی ئارامبەخش">🎵</button>
+                <button class="ctrl-btn" id="themeBtn" onclick="toggleTheme()" title="شێوەی رووکار">🌙</button>
+                <button class="ctrl-btn" id="menuBtn" onclick="toggleMenu()" title="پێرست">☰</button>
+            </div>
+        </div>
+
+        <!-- Volume Slider (hidden until sound on) -->
+        <div class="volume-row hidden" id="volumeRow">
+            <label>📢</label>
+            <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.4"
+                oninput="setVolume(this.value)" />
+            <label>🔊</label>
+        </div>
+    </header>
+
+    <!-- ════════════════ SIDE MENU ════════════════ -->
+    <nav id="sideMenu" class="side-menu hidden">
+        <button class="close-menu" onclick="toggleMenu()">✕</button>
+        <ul>
+            <li onclick="showSection('quran')">📖 قورئانی پیرۆز</li>
+            <li onclick="showSection('zikr')">📿 زیکر و ئایەتێک</li>
+            <li onclick="showSection('dua')">🤲 دوعای بامداد و ئێواران</li>
+            <li onclick="showSection('stories')">🕌 چیرۆکی پێغەمبەران</li>
+            <li onclick="showSection('names')">✨ ناوە جوانەکانی خودا</li>
+            <li onclick="showSection('reciters')">🎙 دەنگی قاریان</li>
+            <li onclick="showSection('prayers')">💫 دوعای پێغەمبەر ﷺ</li>
+        </ul>
+        <div class="menu-footer">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيم</div>
+    </nav>
+    <div id="menuOverlay" class="overlay hidden" onclick="toggleMenu()"></div>
+
+    <!-- ════════════════ HERO ════════════════ -->
+    <section class="hero" id="heroSection">
+        <div class="hero-bismillah">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيم</div>
+        <div class="hero-ayah" id="heroAyah">
+            ﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾
+        </div>
+        <div class="hero-kurdish">ئایا نییە ئەوەی کە بە یادکردنی خوا دڵەکان ئارام دەبن؟</div>
+        <div class="hero-ref">سورەتی الرعد — ئایەتی ٢٨</div>
+        <div class="hero-btns">
+            <button class="hero-btn" onclick="showSection('quran')">📖 قورئان بخوێنەرەوە</button>
+            <button class="hero-btn secondary" onclick="showSection('zikr')">📿 زیکر بکە</button>
+        </div>
+        <div class="floating-stars" id="stars"></div>
+    </section>
+
+    <!-- ════════════════ QUICK NAV CARDS ════════════════ -->
+    <section class="cards-grid" id="cardsGrid">
+        <div class="card" onclick="showSection('quran')">
+            <div class="card-icon">📖</div>
+            <h3>قورئانی پیرۆز</h3>
+            <p>سورەت، ئایەت و تەفسیر بە کوردی</p>
+        </div>
+        <div class="card" onclick="showSection('zikr')">
+            <div class="card-icon">📿</div>
+            <h3>زیکر و وردی</h3>
+            <p>زیکری بامداد، ئێواران و شەو</p>
+        </div>
+        <div class="card" onclick="showSection('dua')">
+            <div class="card-icon">🤲</div>
+            <h3>دوعاکان</h3>
+            <p>دوعای پێغەمبەر ﷺ و صحابە</p>
+        </div>
+        <div class="card" onclick="showSection('stories')">
+            <div class="card-icon">🕌</div>
+            <h3>چیرۆکی پێغەمبەران</h3>
+            <p>چیرۆکی پێغەمبەران بە کوردی</p>
+        </div>
+        <div class="card" onclick="showSection('names')">
+            <div class="card-icon">✨</div>
+            <h3>ناوە جوانەکان</h3>
+            <p>٩٩ ناوی خودای گەورە</p>
+        </div>
+        <div class="card" onclick="showSection('reciters')">
+            <div class="card-icon">🎙</div>
+            <h3>دەنگی قاریان</h3>
+            <p>پیشاوەر قادر، ڕاد کورد و تر</p>
+        </div>
+    </section>
+
+    <!-- ════════════════ DYNAMIC CONTENT AREA ════════════════ -->
+    <main id="mainContent" class="main-content hidden">
+        <button class="back-btn" onclick="goHome()">← گەڕانەوە بۆ سەرەتا</button>
+        <div id="sectionContent"></div>
+    </main>
+
+    <!-- ════════════════ PRAYER TIME WIDGET ════════════════ -->
+    <section class="prayer-times" id="prayerTimes">
+        <h2>⏰ کاتی نوێژ</h2>
+        <div class="pt-grid" id="ptGrid">
+            <div class="pt-item"><span class="pt-name">بەیانی</span><span class="pt-time" id="fajr">٥:١٢</span></div>
+            <div class="pt-item"><span class="pt-name">ژوور</span><span class="pt-time" id="dhuhr">١٢:٣٠</span></div>
+            <div class="pt-item"><span class="pt-name">عەسر</span><span class="pt-time" id="asr">٣:٤٥</span></div>
+            <div class="pt-item"><span class="pt-name">مۆڕ</span><span class="pt-time" id="maghrib">٦:٢٠</span></div>
+            <div class="pt-item"><span class="pt-name">ئێشا</span><span class="pt-time" id="isha">٧:٥٠</span></div>
+        </div>
+        <p class="pt-note" id="ptNote">بۆ کاتی دروست، ئایپی لۆکەیشنت پێویستە.</p>
+    </section>
+
+    <!-- ════════════════ TASBEEH COUNTER ════════════════ -->
+    <section class="tasbeeh-section">
+        <h2>📿 تەسبیح</h2>
+        <div class="tasbeeh-display">
+            <div class="tasbeeh-count" id="tasbeehCount">0</div>
+            <div class="tasbeeh-text" id="tasbeehText">سُبْحَانَ اللهِ</div>
+        </div>
+        <div class="tasbeeh-btns">
+            <button class="tasbtn" onclick="countTasbeeh()">⊕ زیادبکە</button>
+            <button class="tasbtn secondary" onclick="resetTasbeeh()">↺ ریسێت</button>
+            <select id="tasbeehSelect" onchange="changeTasbeeh(this.value)">
+                <option value="سُبْحَانَ اللهِ">سُبْحَانَ اللهِ</option>
+                <option value="اَلْحَمْدُ لِلهِ">اَلْحَمْدُ لِلهِ</option>
+                <option value="اَللهُ أَكْبَرُ">اَللهُ أَكْبَرُ</option>
+                <option value="لَا إِلَهَ إِلَّا اللهُ">لَا إِلَهَ إِلَّا اللهُ</option>
+                <option value="أَسْتَغْفِرُ اللهَ">أَسْتَغْفِرُ اللهَ</option>
+                <option value="لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ</option>
+            </select>
+        </div>
+        <div class="tasbeeh-ring" id="tasbeehRing">
+            <svg viewBox="0 0 100 100">
+                <circle class="ring-bg" cx="50" cy="50" r="40" />
+                <circle class="ring-fill" id="ringFill" cx="50" cy="50" r="40" stroke-dasharray="0 251" />
+            </svg>
+            <span id="ringGoal">/ 33</span>
+        </div>
+    </section>
+
+    <!-- ════════════════ FOOTER ════════════════ -->
+    <footer>
+        <div class="footer-inner">
+            <p class="footer-ayah">﴿ وَاذْكُرُوا اللَّهَ كَثِيرًا لَّعَلَّكُمْ تُفْلِحُونَ ﴾</p>
+            <p class="footer-kurd">و خودای گەورە زۆر یادبکەن، بەڵکوو سەرکەوتوو بن</p>
+            <p class="footer-copy">نووری دڵ © ٢٠٢٦ — دروستکراو بۆ ئومەتی ئیسلام</p>
+        </div>
+    </footer>
+
+    <!-- Audio Elements -->
+    <audio id="rainAudio" loop>
+        <source src="audio/rain.mp3" type="audio/mpeg">
+        <!-- fallback: generated via JS -->
+    </audio>
+    <audio id="soothAudio" loop>
+        <source src="audio/soothe.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="tasbeehBeep"></audio>
+
+    <script src="app.js"></script>
+    <script src="data.js"></script>
+    <script src="quran.js"></script>
+    <script src="rain.js"></script>
+</body>
+
+</html>
